@@ -104,7 +104,8 @@ static void zebra_if_speed_update_ctx(struct zebra_dplane_ctx *ctx, struct inter
 		zlog_info("%s: %s old speed: %u new speed: %u", __func__,
 			  ifp->name, ifp->speed, new_speed);
 		if_update_state_speed(ifp, new_speed);
-		if_add_update(ifp);
+		if (ifp->ifindex != IFINDEX_INTERNAL)
+			if_add_update(ifp);
 		changed = true;
 	}
 
